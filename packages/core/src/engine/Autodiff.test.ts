@@ -13,6 +13,7 @@ import {
 } from "./Autodiff.js";
 import {
   add,
+  asin,
   div,
   ifCond,
   lt,
@@ -88,6 +89,14 @@ export const _gradFiniteDiff = (f: (args: number[]) => number) => {
 const NUM_SAMPLES = 5; // Number of samples to evaluate gradient tests at
 
 describe("symbolic differentiation tests", () => {
+  test("asin of a variable", async () => {
+    const x = variable(0.5);
+    const f = await makeFunc({ inputs: [x], output: asin(x) });
+    const { output, gradient } = f([x.val]);
+    expect(output).toBeCloseTo(Math.asin(x.val));
+    expect(gradient[0]).toBeCloseTo(1 / Math.sqrt(1 - x.val * x.val));
+  });
+
   test("grad finite diff", () => testGradFiniteDiff());
   test("graph 0", () => testGradSymbolic(0, gradGraph0()));
   test("graph 1", () => testGradSymbolic(1, gradGraph1()));

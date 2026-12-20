@@ -62,7 +62,7 @@ acosh.jvp = fn([Dual], Dual, ({ re: x, du: dx }) => {
   return { re: y, du: dy };
 });
 
-asin.jvp = fn([Dual, Dual], Dual, ({ re: x, du: dx }) => {
+asin.jvp = fn([Dual], Dual, ({ re: x, du: dx }) => {
   const y = asin(x);
   const dy = div(dx, sqrt(sub(1, mul(x, x))));
   return { re: y, du: dy };
